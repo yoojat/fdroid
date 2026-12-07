@@ -1,0 +1,461 @@
+\NeedsTeXFormat{LaTeX2e}
+\RequirePackage{caption}
+
+% ¿ëÁö ÁöÁ¤ - A4
+\setlength{\paperheight}{297mm}%
+\setlength{\paperwidth}{210mm}
+
+% ÅØ½ºÆ® ¿µ¿ª ÁöÁ¤
+\setlength{\textheight}{19.5cm}%
+\setlength{\textwidth}{14.0cm}%{13.5cm}%
+
+% È¦ Â¦ ÆäÀÌÁö ¿©¹é ÁöÁ¤
+\setlength{\oddsidemargin}{1.1 cm}%
+\setlength{\evensidemargin}{1.1 cm}%
+
+%¹®´Ü Ã¹ÁÙ µé¿©¾²±â 
+\setlength{\parindent}{0.9 em}%
+
+\setlength\headheight{20 pt}%
+
+\def\m@th{\mathsurround\z@}%\newcommand
+\def\hb@xt@{\hbox to}
+
+\DeclareRobustCommand*\textsuperscript[1]{%
+  \@textsuperscript{\selectfont#1}}
+
+\def\@textsuperscript#1{%
+  $\m@th^{\mbox{\fontsize\sf@size\z@$#1$}}$}
+%----------------------------------
+
+\RequirePackage{ifthen}
+%----------------------------------
+% Indentation after sectioning command
+\let\@afterindentfalse\@afterindenttrue
+\@afterindenttrue
+
+% For sample file
+\def\AMSLaTeX{$\cal A\kern-.1667em \lower.5ex\hbox{$\cal M$}\kern-.125em S$-\LaTeX}
+
+\newcounter{endpage}
+\newcounter{remark}
+\newcounter{example}
+\newcounter{ref}
+\DeclareSymbolFont{AMSa}{U}{msa}{m}{n}
+\DeclareMathSymbol\square {\mathord}{AMSa}{"03}
+
+% SUPERSCRIPTS AND SUBSCRIPTS
+% Declaration which causes superscripts and subscripts to be output at normal
+% text size
+\long\def\@footnotetext#1{\insert\footins%
+ {\def\baselinestretch{1}\footnotesize%
+ \interlinepenalty\interfootnotelinepenalty%
+ \splittopskip\footnotesep \splitmaxdepth%
+ \dp\strutbox \floatingpenalty \@MM \hsize\columnwidth%
+ \@parboxrestore \edef%
+ \@currentlabel{\csname p@footnote\endcsname\@thefnmark}
+ \@makefntext{\rule{\z@}{\footnotesep}\ignorespaces #1\strut}}}
+
+% Singlespaced hanging paragraph environment for uncited bibliographies.
+\def\singlespace{\vskip\baselineskip \def\baselinestretch{1}\@normalsize
+      \vskip-\baselineskip}
+\def\endsinglespace{\par}
+
+%\renewcommand\large{%
+ %  \@setfontsize\normalsize\@xpt\@xiipt
+ %  \abovedisplayskip 10\p@ \@plus2\p@ \@minus5\p@
+ %  \abovedisplayshortskip \z@ \@plus3\p@
+ %  \belowdisplayshortskip 6\p@ \@plus3\p@ \@minus3\p@
+ %  \belowdisplayskip \abovedisplayskip
+ %  \let\@listi\@listI}
+
+%\renewcommand\normalsize{%
+ %  \@setfontsize\small\@ixpt{11}%
+ %  \abovedisplayskip 8.5\p@ \@plus3\p@ \@minus4\p@
+ %  \abovedisplayshortskip \z@ \@plus2\p@
+ %  \belowdisplayshortskip 4\p@ \@plus2\p@ \@minus2\p@
+ %  \def\@listi{\leftmargin\leftmargini
+  %            \topsep 4\p@ \@plus2\p@ \@minus2\p@
+  %             \parsep 2\p@ \@plus\p@ \@minus\p@
+  %             \itemsep \parsep}%
+  % \belowdisplayskip \abovedisplayskip
+%}
+
+%\normalsize
+
+
+% Start to define ckss.sty
+
+
+       \renewcommand{\baselinestretch}{1}
+       \def\appendixname{Appendix}
+       \def\tablename{Table}
+       \def\figurename{Figure}
+       \def\eabstractname{Abstract}
+       \def\keywordsname{\textit{Keywords}}
+       \def\refnamex{References}
+       \def\theoremname{Theorem}
+       \def\corollaryname{Corollary}
+       \def\definitionname{Definition}
+       \def\propositionname{Proposition}
+       \def\assumptionname{Assumption}
+       \def\definitionname{Definition}
+       \def\proofname{\textbf{Proof}}
+       \def\examplename{Example}
+       \newtheorem{lemma}{Lemma}[section]
+       \def\ekeywords#1{\vskip 1em %
+           \begin{quote} 
+                  \noindent \small\textit\textbf{Keywords: } #1 
+            \end{quote} 
+         }
+
+%\ProcessOptions
+
+\renewcommand\figurename{}
+
+\def\refnamex{References}
+
+\newcommand\efigcap[1]{
+ \refstepcounter{figure}
+ \footnotesize \bf Figure~\thefigure~\rm#1
+ \addcontentsline{lof}{subsection}{\footnotesize \bf Figure~\thefigure~ \rm #1}
+}
+
+\newcommand\etablcap[1]{
+ \refstepcounter{table}
+ \footnotesize \bf Table~\thetable~\rm#1
+ \addcontentsline{lof}{subsection}{\footnotesize \bf Table~\thetable~ \rm #1}
+}
+
+\newtheorem{theorem}{\theoremname}[section]
+\newtheorem{corollary}{\corollaryname}[section]
+\newtheorem{definition}{\definitionname}[section]
+\newtheorem{proposition}{\propositionname}[section]
+\newtheorem{assumption}{\assumptionname}[section]
+\def\proof{\trivlist
+           \item[\hskip \labelsep {\reset@font {\proofname:}}]%\bfseries\itshape \proofname:}]
+           \hskip 0pt }
+
+\def\\numberwithinn#1#2{\@ifundefined{c@#1}{\@nocounterr{#1}}{%
+  \@ifundefined{c@#2}{\@nocnterr{#2}}{%
+  \@addtoreset{#1}{#2}%
+  \toks@\expandafter\expandafter\expandafter{\csname the#1\endcsname}%
+  \expandafter\xdef\csname the#1\endcsname
+    {\expandafter\noexpand\csname the#2\endcsname
+     .\the\toks@}}}}
+\def\@begintheorem#1#2{\trivlist
+   \item[\hskip \labelsep{\bf #1\ #2}]\rmfamily}
+\def\@opargbegintheorem#1#2#3{\trivlist
+      \item[\hskip \labelsep{\bfseries #1\ #2\ (#3)}]\rmfamily}
+\def\pageref#1{\expandafter\@setref\csname r@#1\endcsname
+                                   \@secondoftwo{#1}}
+
+\newenvironment{eabstract}{\vskip 0.8em
+        \begin{center}%
+          {\bf\normalsize {Abstract}\vspace{-0.5em}\vspace{\z@}}%
+        \end{center}%
+        \small \begin{quote} \hskip 1.5em}%
+%        \normalsize \begin{quote} \hskip 1.5em}%
+        %\small \begin{quote} \hskip 1.5em}%
+        {\end{quote}}
+
+\\numberwithinn{equation}{section}
+\\numberwithinn{table}{section}
+\\numberwithinn{figure}{section}
+\\numberwithinn{remark}{section}
+\\numberwithinn{example}{section}
+
+%\captionsetup[table]{labelfont={scriptsize,bf,sc},textfont={scriptsize,sc},indention=0pt,labelsep=period,parskip=0pt,singlelinecheck=false,justification=centering}%raggedright}
+\captionsetup[table]{labelfont={scriptsize,bf,sc},textfont={scriptsize,sc},indention=0pt,labelsep=space,skip=6pt, parskip=0pt,singlelinecheck=false,justification=centering}%raggedright}
+\def\captionfont{\rm}
+%\def\captionfont{\rm\scriptsize}
+
+\def\@final{final}
+
+\def\submit#1{
+	\def\@submit{#1}
+    \ifx
+		\@submit\@final \@@final
+    \else 
+		\@@draft 
+	\fi
+}
+
+\def\thefirstpage#1{
+	\def\@thefirstpage{#1}
+	\setcounter{page}{#1}
+}
+
+%
+% Çì´õ Çü½Ä...
+%
+\def\@@final{\@twosidetrue \@mparswitchtrue  
+	\def\@journaltitlehead{{\rm {\bfseries\@journaltitleEng}} \@journalsubtitleEng} 
+            \def\@journalhead{ {\rm{\it\the\year,}} {\rm{\bfseries\@volumn}}(\rm{\@ho{}}), %
+                                                \@thefirstpage--\pageref{sec:\theendpage}}
+           \def\@text{\fontsize{10}{1}\@journaltitlehead{}\@journalhead }
+            \pagestyle{centerheadings}
+ 	\def\receive##1##2##3{\def\@receiveyear{##1}\def\@receivemonth{##2}\def\@receiveday{##3}}      		%Á¢¼öÀÏÀÚ
+            \def\revise##1##2##3{\def\@reviseyear{##1}\def\@revisemonth{##2}\def\@reviseday{##3}}      	%¼öÁ¤ÀÏÀÚ
+            \def\accept##1##2##3{\def\@acceptyear{##1}\def\@acceptmonth{##2}\def\@acceptday{##3}}      	%Ã¤ÅÃÀÏÀÚ
+            \def\heading##1##2{ \def\@righttext{\scriptsize \rm ##1} \def\@lefttext{\scriptsize \rm ##2}}}
+	\def\@@draft{\@twosidefalse \@mparswitchfalse
+            \pagestyle{centerheadings}
+           \def\heading##1{\markboth{}{##1}}}
+	\def\title#1{\cleardoublepage
+             \renewcommand\section{\@startsection {section}{1}{\z@}%
+                       {-3.5ex \@plus -1ex \@minus -.2ex}%
+                       {2.3ex \@plus.2ex}%
+                       {\center \bfseries\large}}
+                       %{\bfseries\large}}
+             \renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3.25ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\bf\normalsize}}%
+            \renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+                                     {-3.25ex\@plus -1ex \@minus -.2ex}%
+                                     {1.0ex \@plus .2ex}%
+                                     {\bf\normalsize}}%
+    \def\@title{\bf #1}\par
+    \def\@seccntformat##1{\csname the##1\endcsname . {}}
+    \renewcommand\thefootnote{{}^\@fnsymbol\c@footnote}%
+    \def\@makefnmark{\rlap{\@textsuperscript{\@thefnmark}}}%
+    \long\def\@makefntext##1{\parindent 1em\noindent
+                \hbox to 1.3em{\hss\normalsize${\@thefnmark}$} \hskip 2pt \parbox[t]{0.95\linewidth}{ \normalfont ##1}}%
+  \setcounter{equation}{0}
+  \setcounter{section}{0}
+  \setcounter{remark}{0}
+  \setcounter{example}{0}
+  \setcounter{footnote}{1}
+  \setcounter{figure}{0}
+  \setcounter{table}{0}
+  \setcounter{definition}{0}
+  \renewcommand{\thetable}{\bfseries \thesection.\@arabic\c@table{}}
+  \renewcommand{\thefigure}{\thesection.\@arabic\c@figure{}}
+  \renewcommand{\thesection}{\arabic{section}}
+  \renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}%
+  \renewcommand{\theexample}{\thesection.\arabic{example}}
+  \renewcommand{\theremark}{\thesection.\arabic{remark}}
+  \refstepcounter{endpage}
+    \if@twocolumn
+      \ifnum \col@number=\@ne
+        \@maketitle
+      \else
+        \twocolumn[\@maketitle]%
+      \fi
+    \else
+      \newpage
+      \global\@topnum\z@   % Prevents figures from going at top of page.
+     \@maketitle
+    \fi}
+
+\def\@maketitle{%
+  \newpage
+   \if@twoside
+          \thispagestyle{eonesideheadings}
+          \markboth{\@text}{\@text}
+          \markboth{\@lefttext}{\@righttext}
+   \else
+          \thispagestyle{empty}
+         
+    \fi
+  \null
+  \vspace*{-0.2in}%
+  \begin{center}%
+    {\scshape\Large \@title \par}%
+    \vskip 1.0em%
+    \vspace{3ex}
+  \end{center}
+ }
+
+\newlength{\Mylen}
+
+\def\author#1{\def\@author{#1}
+    \setcounter{footnote}{0}
+    \renewcommand\thefootnote{\@arabic\c@footnote}%
+    \def\@makefnmark{\hbox to\z@{$\m@th^{\@thefnmark}$\hss}}%
+    \long\def\@makefntext##1{\parindent 1em\noindent
+            \hbox to 1.8em{\hss${}^{\@thefnmark}$} \parbox[t]{0.95\linewidth}{ ##1}}%
+     \begin{center}
+        {\large \@author} 
+     \end{center} 
+     \@thanks }
+
+\def\hauthor#1{\def\@author{#1}
+    \setcounter{footnote}{0}
+    \renewcommand\thefootnote{\@arabic\c@footnote}%
+    \def\@makefnmark{\hbox to\z@{$\m@th^{\@thefnmark}$\hss}}%
+    \long\def\@makefntext##1{\noindent
+            \hbox to 0.5em{\hss${{}^\@thefnmark}$}##1}%
+            \vspace{-0.17in}
+    \begin{center}\vspace{-.3em}  \large { \scshape  \@author}\vspace{-.01em} \end{center} \@thanks}
+
+\def\eauthor#1{\def\@author{#1}
+    \setcounter{footnote}{0}
+    \renewcommand\thefootnote{\@arabic\c@footnote}%\@arabicÀº ¾Æ¶óºñ¾Æ ¼ýÀÚ·Î Ç²³ëÆ®ÀÇ ÀÏ·Ã¹øÈ£¸¦ ¸Å±è
+    \def\@makefnmark{\hbox to\z@{$\m@th^{\@thefnmark}$\hss}}%
+    \long\def\@makefntext##1{\parindent 1em\noindent
+            \hbox to 1.8em{\hss${}^{\@thefnmark}$} \parbox[t]{0.95\linewidth}{ ##1}}%
+    \vspace{-0.15in}
+    \begin{center}
+		\vspace{-.3em}  
+		\large 
+		{\scshape  \rm \@author}
+		\vspace{-.01em} 
+	\end{center} 
+	\@thanks
+}%
+
+\def\address#1{ %
+                 \begin{center}\vspace{-.3em} \scshape \normalsize
+                 #1
+                  \end{center}
+                  }  
+                  
+\def\haddress#1{ %
+%                 \begin{center}\vspace{-.3em} \scshape \small
+%                 \begin{center}\vspace{-.3em} \±×·¡ÇÁ\scshape \small
+%                 \begin{center}\vspace{-.3em} \scshape \small
+                 \begin{center}\vspace{-.3em} \scshape \normalsize
+                 #1
+                  \end{center}
+                  }  
+
+
+\def\eaddress#1{ %
+    \begin{center} \sffamily \small \end{center}
+    \begin{center} \rm \normalsize
+      #1
+    \end{center}
+}  
+%
+% Á¢¼ö ¼öÁ¤ Ã¤ÅÃ ÀÏÀÚ Âï±â
+%                                    
+\def\emonth#1{\ifcase#1 \or%
+  	January\or  February\or  March\or    April\or%
+  	May\or      June\or      July\or     August\or%
+  	September\or October\or November\or December%
+\fi}
+\def\eaccepted{ %
+%                 \begin{center} \vspace{-.1em} \±×·¡ÇÁ\scshape \footnotesize\vspace{-.5em}
+                 \begin{center} \vspace{-.1em} \scshape \footnotesize\vspace{-.5em}
+                 \ifx\@submit\@final \rm\scriptsize
+                 	Received \@receiveday\ \emonth{\@receivemonth} \@receiveyear, revised \@reviseday\ \emonth{\@revisemonth} \@reviseyear, accepted \@acceptday\ \emonth{\@acceptmonth} \@acceptyear
+
+		  \else (Received \emonth{\@receivemonth} \@receiveday, \@receiveyear)
+		  \fi
+                 \end{center}
+                   }
+
+\def\ps@centerheadings{%
+    \let\@oddfoot\@empty\let\@evenfoot\@empty
+%    \def\@evenhead{\thepage\hfil\scshape\±×·¡ÇÁ \leftmark\hfil\phantom{\thepage}}%
+    \def\@evenhead{\thepage\hfil\scshape \leftmark\hfil\phantom{\thepage}}%
+%    \def\@oddhead{\phantom{\thepage}\hfil{\scshape\±×·¡ÇÁ \rightmark}\hfil\thepage}%
+    \def\@oddhead{\phantom{\thepage}\hfil{\scshape \rightmark}\hfil\thepage}%
+    \let\@mkboth\@gobbletwo
+    \let\sectionmark\@gobble
+    \let\subsectionmark\@gobble}
+
+  
+\def\ps@eonesideheadings{%
+    \let\@oddfoot\@empty
+     \let\@evenfoot\@empty
+%    \def\@evenhead{\hfil\slshape\fontsize{8}{1}\selectfont\leftmark}%
+    \def\@evenhead{{{\fontsize{8}{1}\begin{tabular}{@{}l}\@journaltitleEng{}\\ [-.4em] \@journalsubtitleEng\\ [-.4em]%
+    \@journalhead\end{tabular}\hfil}}}
+    \def\@oddhead{{{\fontsize{8}{1}\begin{tabular}{@{}l}\@journaltitleEng{}\\ [-.4em] \@journalsubtitleEng\\ [-.4em]%
+    \@journalhead\end{tabular}\hfil}}}
+    \let\@mkboth\@gobbletwo
+    \let\sectionmark\@gobble
+    \let\subsectionmark\@gobble}
+
+
+\def\ps@onesideheadings{%
+    \let\@oddfoot\@empty
+     \let\@evenfoot\@empty
+    \def\@evenhead{\hfil\slshape\fontsize{8}{1}\selectfont\leftmark}%
+    \def\@oddhead{{{\fontsize{8}{1}\begin{tabular}{@{}l}\@journaltitleEng{} \\ [-.4em] \@journalsubtitleEng{} \\ [-.3em]%
+    \@journalhead\end{tabular}\hfil}}}%{{\slshape\fontsize{7}{1}\selectfont\rightmark}\hfil}
+    \let\@mkboth\@gobbletwo
+    \let\sectionmark\@gobble
+    \let\subsectionmark\@gobble}
+
+
+\newcommand{\Appendix}{%
+            \@startsection {section}{1}{\z@}%
+             {-3.5ex \@plus -1ex \@minus -.2ex}%
+             {2.3ex \@plus.2ex}%
+             {\center 
+               \bf\large \appendixname{} \thesection :{} 
+              }
+              }
+\newcommand{\sAppendix}{%
+            \@startsection {section}{1}{\z@}%
+             {-3.5ex \@plus -1ex \@minus -.2ex}%
+             {2.3ex \@plus.2ex}%
+             {\center \bf\large \appendixname }}
+\renewcommand{\appendix}{\par
+  \setcounter{section}{0}%
+  \setcounter{equation}{0}
+  \setcounter{subsection}{0}%
+  \renewcommand{\thesection}{\@Alph\c@section}
+  \renewcommand{\thesubsection}{\@Alph\c@section.\arabic{subsection}}%
+  \def\@seccntformat##1{\csname the##1 \endcsname {}}
+  \renewcommand{\section}{%
+                \secdef\Appendix\sAppendix}}
+\def\endproof{{\hspace*{\fill}\nolinebreak[2]\hspace*{\fill}}$\square$\endtrivlist}
+\def\remark{\stepcounter{remark}
+    \trivlist
+    \item[\hskip \labelsep {\reset@font \bfseries\itshape Remark \theremark}]
+    \hskip 3pt }
+\def\endremark{\endtrivlist}
+\def\example{\stepcounter{example}
+    \trivlist
+    \item[\hskip \labelsep {\reset@font \bfseries\itshape {\examplename{} \theexample}}]
+    \hskip 3pt }
+\def\endexample{\endtrivlist}
+
+%
+% Àú³Î Å¸ÀÌÆ²
+%
+\def\@journaltitleEng{\it Journal of the Korean  Data \& \hskip 198pt \rm ÇÑ±¹µ¥ÀÌÅÍÁ¤º¸°úÇÐÈ¸Áö } 
+\def\@journalsubtitleEng{\it {Information Science Society} }    
+\def\volumn#1#2{ \def\@volumn{#1} \def\@ho{#2}  }
+%
+
+\def\ekeywords#1{\vskip 1em %
+                 \begin{quote} \noindent\small {\em Keywords}: #1 \end{quote}}% \ifx\@submit\@final\label{sec:\theendpage} \fi}
+
+\def\refnamex{References}
+
+
+\def\references{\setcounter{ref}{0}
+  \vspace{\baselineskip} \par
+  \begin{center}
+  \large\bf\refnamex
+  \vspace{2mm}
+  \end{center}  
+  \par
+  \def\baselinestretch{1}\@normalsize%
+   \footnotesize \list{}
+       {\setlength\leftmargin{2.3em}
+        \setlength\labelsep{0.3em}
+        \setlength\itemindent{-2em}
+        \parsep  0pt\relax
+        \itemsep\parsep
+        \usecounter{enumiv}%
+        \let\p@enumiv\@empty
+        \def\theenumiv{\arabic{enumiv}}%
+        }%
+  \let\newblock\bibitem\relax%
+}
+
+\def\endreferences{%\endenumerate
+    \endlist
+    \ifx\@submit\@final\label{sec:\theendpage} 
+}
+
+\def\footnoterule{\kern-3\p@
+  \hrule \@width 6cm \kern 2.6\p@} % the \hrule is .4pt high
+\endinput
