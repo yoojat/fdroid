@@ -110,24 +110,35 @@
     \centering
     \includegraphics[width=\textwidth]{figures/study_design.pdf}
     \vspace{-5mm}
-    \caption{Overview of the study design. (a) For each app and prediction month $t$, features use only releases before $t$; an app is included if it released in $[t-6\text{m}, t)$, and the label is 1 if no version is added in $[t, t+12\text{m})$. (b) Prediction months are split by time, with gap years so that label windows never overlap the next split.}
+    \caption{Overview of the study design. (a) For each app and prediction month $t$, features use only releases before $t$; an app is included if it released in $[t-6\text{m}, t)$, and the label is 1 if no version is added in $[t, t+12\text{m})$. (b) Solid bars are the ranges of prediction months $t$ (one observation per active app per month, each with its own input and label); hatched boxes show how far the labels of the last $t$ reach. No prediction month is placed in the gap years, so label windows never overlap the next split.}
     \label{fig:design}
 \end{figure}
 
 \subsection{시간 분할} \label{split}
 
-\para{시간 분할 방법}각 분할의 정답 기간이 다음 분할의 예측 시점 전에 끝나도록 2022년과 2024년을 격리 구간으로 비웠다(Figure \ref{fig:design}(b)). 예를 들어 학습 구간의 마지막 예측 시점인 2021년 12월의 정답 기간은 2022년 11월까지 이어지므로, 검증의 예측 시점은 2023년 1월부터 시작한다. Table \ref{tab:split}은 분할별 규모와 방치 비율이다. 표준화, 결측 대체와 같이 자료에서 추정하는 기준은 모두 학습 구간에서만 구하였다.
+\para{시간 분할 방법}분할은 연 단위가 아니라 예측 시점 $t$를 한 달씩 옮기는 방식으로 이루어진다. 각 예측 시점 $t$마다 입력은 $t$ 이전에 추가된 모든 버전으로, 정답은 $[t,\ t+12\text{개월})$ 동안의 버전으로 만들어 하나의 관측을 이룬다. 예를 들어 $t$가 2016년 1월이면 2015년 12월까지의 기록으로 2016년 1월--12월의 릴리스 여부를 맞히고, $t$가 2016년 2월이면 2016년 1월까지의 기록으로 2016년 2월--2017년 1월을 맞힌다. 학습 구간은 이러한 예측 시점이 2016년 1월부터 2021년 12월까지 72개 있다는 뜻이며, 2016--2021년의 자료를 한꺼번에 입력으로 쓴다는 뜻이 아니다(Table \ref{tab:split}).
+
+\para{격리 구간}학습의 마지막 예측 시점인 2021년 12월의 정답 기간은 2022년 11월까지 이어진다. 검증의 정답 정보가 학습에 섞이지 않도록, 그리고 학습의 정답 기간이 검증의 예측 시점과 겹치지 않도록 2022년에는 예측 시점을 두지 않았고, 같은 이유로 2024년도 비웠다(Figure \ref{fig:design}(b)). 격리 연도의 릴리스 기록 자체는 버리지 않으며, 이후 분할의 입력(과거 이력)으로는 쓰인다. 표준화, 결측 대체와 같이 자료에서 추정하는 기준은 모두 학습 구간의 관측에서만 구하였다.
 
 \begin{table}[t!]
     \centering
-    \caption{Temporal split of the app-month panel}  \label{tab:split}
+    \caption{Temporal split. Each row of the panel is one active app at one prediction month $t$; inputs use only versions added before $t$ and the label uses only versions added in $[t, t+12\text{m})$. The first and last prediction months of each split are shown.}  \label{tab:split}
     \small
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{lccrrr} \hline \hline
-    Split      & Prediction month $t$ & Label window ends & App-months & Apps  & Positive rate \\ \hline
-    Train      & 2016-01 -- 2021-12   & before 2022-12    & 45,913     & 2,870 & 32.4\%        \\
-    Validation & 2023-01 -- 2023-12   & before 2024-12    & 11,272     & 1,562 & 24.0\%        \\
-    Test       & 2025-01 -- 2025-12   & before 2026-12    & 15,282     & 2,044 & 24.9\%        \\ \hline
+    \begin{tabular}{llllrrr} \hline \hline
+    Split      & Prediction month $t$      & Input: versions added   & Label: versions added in & App-months & Apps  & Positive rate \\ \hline
+    Train      & 2016-01 (first)           & before 2016-01          & 2016-01 -- 2016-12       & 45,913     & 2,870 & 32.4\%        \\
+               & 2016-02                   & before 2016-02          & 2016-02 -- 2017-01       &            &       &               \\
+               & \quad $\vdots$ (72 months) &                        &                          &            &       &               \\
+               & 2021-12 (last)            & before 2021-12          & 2021-12 -- 2022-11       &            &       &               \\ \hline
+    Gap        & no prediction month in 2022 &                       &                          &            &       &               \\ \hline
+    Validation & 2023-01 (first)           & before 2023-01          & 2023-01 -- 2023-12       & 11,272     & 1,562 & 24.0\%        \\
+               & \quad $\vdots$ (12 months) &                        &                          &            &       &               \\
+               & 2023-12 (last)            & before 2023-12          & 2023-12 -- 2024-11       &            &       &               \\ \hline
+    Gap        & no prediction month in 2024 &                       &                          &            &       &               \\ \hline
+    Test       & 2025-01 (first)           & before 2025-01          & 2025-01 -- 2025-12       & 15,282     & 2,044 & 24.9\%        \\
+               & \quad $\vdots$ (12 months) &                        &                          &            &       &               \\
+               & 2025-12 (last)            & before 2025-12          & 2025-12 -- 2026-11       &            &       &               \\ \hline
     \end{tabular}}
 \end{table}
 

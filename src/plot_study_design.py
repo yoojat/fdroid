@@ -48,18 +48,21 @@ ax.text(-30, -0.7, "| = a version added to F-Droid      time axis in months rela
 # ---------------- (b) 시간 분할 ----------------
 ax = ax2
 ax.set_xlim(2015.5, 2027.2); ax.set_ylim(-0.6, 3.6)
-ax.set_title("(b) Temporal split: prediction months and their label windows", loc="left", fontsize=10, fontweight="bold", color=INK)
-rows = [("Train", 2016, 2022, BLUE, "45,913 app-months"), ("Validation", 2023, 2024, AQUA, "11,272"), ("Test", 2025, 2026, ORANGE, "15,282")]
+ax.set_title("(b) Temporal split: when prediction months t fall, and how far their labels reach", loc="left", fontsize=10, fontweight="bold", color=INK)
+rows = [("Train", 2016, 2022, BLUE, "t = 2016-01 ... 2021-12 (72 months)"), ("Validation", 2023, 2024, AQUA, "t = 2023 (12)"), ("Test", 2025, 2026, ORANGE, "t = 2025 (12)")]
 for k, (name, s, e, c, n) in enumerate(rows):
     yy = 2.6 - k * 1.1
     ax.add_patch(FancyBboxPatch((s, yy - 0.28), e - s, 0.56, boxstyle="round,pad=0,rounding_size=0.08", color=c, lw=0))
-    ax.add_patch(Rectangle((e, yy - 0.28), 1, 0.56, facecolor="white", edgecolor=c, hatch="////", lw=1))
+    ax.add_patch(Rectangle((e, yy - 0.28), 11 / 12, 0.56, facecolor="white", edgecolor=c, hatch="////", lw=1))
     ax.text(s - 0.12, yy, name, ha="right", va="center", fontsize=9, color=INK)
-    ax.text((s + e) / 2, yy, n, ha="center", va="center", fontsize=8.5, color="white", fontweight="bold")
+    if e - s > 2:
+        ax.text((s + e) / 2, yy, n, ha="center", va="center", fontsize=8.5, color="white", fontweight="bold")
+    else:  # 짧은 막대는 글자를 막대 아래에
+        ax.text(s + 0.5, yy - 0.36, n, ha="center", va="top", fontsize=8, color=INK)
 for gx in (2022, 2024):
     ax.axvspan(gx, gx + 1, color="#999999", alpha=0.10, lw=0)
     ax.text(gx + 0.5, -0.45, "gap year", ha="center", fontsize=8, color=MUTED)
-ax.text(2026.6, 3.25, "hatched = last label window", ha="right", fontsize=7.5, color=MUTED)
+ax.text(2015.6, 3.3, "solid = prediction months t (inputs: versions before each t);  hatched = how far the labels of the last t reach", ha="left", fontsize=7.5, color=MUTED)
 ax.set_yticks([]); ax.set_xticks(range(2016, 2028)); ax.tick_params(axis="x", labelsize=8)
 for s in ("top", "right", "left"):
     ax.spines[s].set_visible(False)
