@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.7)  8 DEC 2026 00:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.7)  10 DEC 2026 15:09
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -323,13 +323,8 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 LaTeX Font Warning: Font shape `LUC/nanummj/m/sc' undefined
 (Font)              using `LUC/nanummj/m/n' instead on input line 34.
 
-<figures/intro_trend.pdf, id=1, 534.79799pt x 317.98799pt>
-File: figures/intro_trend.pdf Graphic file (type pdf)
-<use figures/intro_trend.pdf>
-Package pdftex.def Info: figures/intro_trend.pdf  used on input line 55.
-(pdftex.def)             Requested size: 398.33858pt x 236.85524pt.
 
-LaTeX Warning: Reference `sec:1' on page 1 undefined on input line 62.
+LaTeX Warning: Reference `sec:1' on page 1 undefined on input line 52.
 
 
 Overfull \hbox (8.85625pt too wide) has occurred while \output is active
@@ -339,27 +334,33 @@ Overfull \hbox (8.85625pt too wide) has occurred while \output is active
 [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}
 
 
-] [2 </Users/kimtaeyeong/Documents/부산대 데이터사이언스/26년도 2학년 1학기/데이터사이언스 응용/실습2/ddareungi-failure/fdroid/reports/overleaf/figures/intro_trend.pdf>] [3]
-<figures/study_design.pdf, id=108, 549.25201pt x 404.712pt>
+]
+<figures/intro_trend.pdf, id=75, 534.79799pt x 317.98799pt>
+File: figures/intro_trend.pdf Graphic file (type pdf)
+<use figures/intro_trend.pdf>
+Package pdftex.def Info: figures/intro_trend.pdf  used on input line 55.
+(pdftex.def)             Requested size: 398.33858pt x 236.85524pt.
+ [2 </Users/kimtaeyeong/Documents/부산대 데이터사이언스/26년도 2학년 1학기/데이터사이언스 응용/실습2/ddareungi-failure/fdroid/reports/overleaf/figures/intro_trend.pdf>] [3]
+<figures/study_design.pdf, id=109, 549.25201pt x 404.712pt>
 File: figures/study_design.pdf Graphic file (type pdf)
 <use figures/study_design.pdf>
 Package pdftex.def Info: figures/study_design.pdf  used on input line 111.
 (pdftex.def)             Requested size: 398.33858pt x 293.51057pt.
- [4]
+ [4] [5 </Users/kimtaeyeong/Documents/부산대 데이터사이언스/26년도 2학년 1학기/데이터사이언스 응용/실습2/ddareungi-failure/fdroid/reports/overleaf/figures/study_design.pdf>]
 LaTeX Font Info:    Trying to load font information for OMS+cmr on input line 157.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/base/omscmr.fd
 File: omscmr.fd 2024/11/19 v2.5n Standard LaTeX font definitions
 )
 LaTeX Font Info:    Font shape `OMS/cmr/m/n' in size <8> not available
 (Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 157.
- [5 </Users/kimtaeyeong/Documents/부산대 데이터사이언스/26년도 2학년 1학기/데이터사이언스 응용/실습2/ddareungi-failure/fdroid/reports/overleaf/figures/study_design.pdf>] [6] [7] [8]
+ [6] [7] [8]
 <figures/monthly_auc.pdf, id=160, 542.025pt x 274.626pt>
 File: figures/monthly_auc.pdf Graphic file (type pdf)
 <use figures/monthly_auc.pdf>
 Package pdftex.def Info: figures/monthly_auc.pdf  used on input line 293.
 (pdftex.def)             Requested size: 398.33858pt x 201.83301pt.
  [9] [10 </Users/kimtaeyeong/Documents/부산대 데이터사이언스/26년도 2학년 1학기/데이터사이언스 응용/실습2/ddareungi-failure/fdroid/reports/overleaf/figures/monthly_auc.pdf>]
-Underfull \hbox (badness 1596) in paragraph at lines 333--335
+Underfull \hbox (badness 1596) in paragraph at lines 343--345
 []\OT1/cmr/m/n/8 Geiger, F.-X. and Mala-volta, I. (2018).  Datasets of An-droid ap-pli-ca-tions: A lit-er-a-ture re-view,
  []
 
@@ -377,15 +378,15 @@ LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 6228 strings out of 467525
- 100517 string characters out of 5418982
- 514404 words of memory out of 5000000
- 34963 multiletter control sequences out of 15000+600000
- 690290 words of font info for 257 fonts, out of 8000000 for 9000
+ 6238 strings out of 467525
+ 100717 string characters out of 5418982
+ 514499 words of memory out of 5000000
+ 34973 multiletter control sequences out of 15000+600000
+ 690578 words of font info for 258 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 70i,17n,79p,1646b,430s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 70i,17n,79p,2012b,430s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbac.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbad.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbae.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbb1.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbb2.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbb3.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbb4.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbb7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbb8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbb9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbba.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbbb.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbbc.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbbd.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbbe.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbc0.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbc1.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbc2.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbc5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbc6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbc7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbc8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbc9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbcc.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbcd.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbce.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbd0.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbd1.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbd2.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbd3.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbd4.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbd5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjbd6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmac.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmad.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmae.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmaf.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb0.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb1.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb2.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb3.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb4.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmba.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbb.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbc.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbd.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbe.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbf.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc0.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc1.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc2.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc3.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc4.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmca.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmcc.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmcd.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmce.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmcf.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmd0.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmd1.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmd2.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmd3.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmd4.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmd5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmd6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmd7.pfb>
-Output written on "/Users/kimtaeyeong/Documents/부산대 데이터사이언스/26년도 2학년 1학기/데이터사이언스 응용/실습2/ddareungi-failure/fdroid/reports/overleaf/main.pdf" (11 pages, 3802485 bytes).
+Output written on "/Users/kimtaeyeong/Documents/부산대 데이터사이언스/26년도 2학년 1학기/데이터사이언스 응용/실습2/ddareungi-failure/fdroid/reports/overleaf/main.pdf" (11 pages, 3815830 bytes).
 PDF statistics:
  592 PDF objects out of 1000 (max. 8388607)
  349 compressed objects within 4 object streams

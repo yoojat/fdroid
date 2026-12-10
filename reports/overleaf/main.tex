@@ -37,7 +37,7 @@
 
 \begin{abstract}
 
-\para{연구 요약}본 논문에서는 오픈소스 안드로이드 앱 저장소인 F-Droid에서 활동 중인 앱이 앞으로 12개월 동안 새 버전을 내지 않을지를 예측 시점 이전의 릴리스 이력만으로 예측하는 문제를 고려하였다. F-Droid의 현재 저장소 색인과 보관소 색인을 합쳐 앱 7,403개의 버전 106,918개(2010년 10월부터 2026년 12월까지)로 앱$\times$월 패널을 구성하였으며, 학습(2016--2021), 검증(2023), 테스트(2025)로 시간 순서에 따라 분할하고 분할 사이에 정답 기간이 겹치지 않도록 격리 구간을 두었다. 설계, 평가 지표, 진행 기준은 자료 분석 전에 기록하였고 테스트는 한 번만 실행하였다. L2 로지스틱 회귀와 XGBoost를 마지막 릴리스 후 경과 기간, 최근 12개월 릴리스 수와 같은 단순 규칙과 비교한 결과, 로지스틱 회귀의 테스트 월평균 AUROC는 0.819로 가장 강한 단순 규칙(0.774)보다 12개월 모두 높았다(차이 $+0.045$, 앱 단위 부트스트랩 95\% 구간 $+0.036$--$+0.054$). 상위 10\%로 지목한 앱의 66.9\%가 실제로 릴리스를 멈추었으며(기본 비율 24.9\%), 예측 확률은 실제 비율과 잘 맞았다(평균 예측 0.242, 실제 0.249). XGBoost와 카테고리$\cdot$라이선스 정보는 추가적인 이득을 주지 못하였다.
+\para{연구 요약}구글 서비스 없이 동작하는 안드로이드 배포판처럼 F-Droid의 오픈소스 앱을 기본 탑재하거나 추천하는 재배포자는, 탑재한 앱이 업데이트를 멈추면 대체 앱을 직접 찾아 교체해야 한다. 본 논문에서는 F-Droid에서 활동 중인 앱이 앞으로 12개월 동안 새 버전을 내지 않을지를 예측 시점 이전의 릴리스 이력만으로 예측하는 문제를 고려하였다. F-Droid의 현재 저장소 색인과 보관소 색인을 합쳐 앱 7,403개의 버전 106,918개(2010년 10월부터 2026년 12월까지)로 앱$\times$월 패널을 구성하였으며, 학습(2016--2021), 검증(2023), 테스트(2025)로 시간 순서에 따라 분할하고 분할 사이에 정답 기간이 겹치지 않도록 격리 구간을 두었다. 설계, 평가 지표, 진행 기준은 자료 분석 전에 기록하였고 테스트는 한 번만 실행하였다. L2 로지스틱 회귀와 XGBoost를 마지막 릴리스 후 경과 기간, 최근 12개월 릴리스 수와 같은 단순 규칙과 비교한 결과, 로지스틱 회귀의 테스트 월평균 AUROC는 0.819로 가장 강한 단순 규칙(0.774)보다 12개월 모두 높았다(차이 $+0.045$, 앱 단위 부트스트랩 95\% 구간 $+0.036$--$+0.054$). 상위 10\%로 지목한 앱의 66.9\%가 실제로 릴리스를 멈추었으며(기본 비율 24.9\%), 예측 확률은 실제 비율과 잘 맞았다(평균 예측 0.242, 실제 0.249). XGBoost와 카테고리$\cdot$라이선스 정보는 추가적인 이득을 주지 못하였다. 추가 분석으로 월별 릴리스 기록을 그대로 쓰는 간헐 수요 예측법(TSB)과 순환 신경망(GRU)을 비교한 결과, TSB는 최근 12개월 릴리스 수 규칙과 구별되지 않았고 GRU의 이득도 AUROC 평균 0.01 미만이었다. 즉 재배포자는 공개된 릴리스 기록만으로 매달 위험 상위 10\%의 앱을 점검하여, 1년 안에 멈출 앱을 약 3분의 2의 적중률로 미리 찾을 수 있다.
 
 \end{abstract}
 
@@ -48,7 +48,7 @@
 
 \section{서론} \label{s:intro}
 
-\para{문제점}앱이 업데이트를 멈추면 보안 패치와 새 기기에 대한 호환이 함께 끊긴다. 업데이트를 멈출 가능성이 높은 앱을 미리 알 수 있다면 사용자는 점검이나 대체 앱 검토를 먼저 계획할 수 있고, 저장소 운영자는 관리 자원을 위험이 큰 앱에 먼저 배분할 수 있다. 그러나 Figure \ref{fig:intro}(a)와 같이 F-Droid에서 최근 6개월 안에 릴리스한 활동 중인 앱은 꾸준히 늘어 2025년에는 매달 평균 약 1,270개(2025년 12월 1,416개)에 이르며, Figure \ref{fig:intro}(b)와 같이 그중 약 4분의 1(2023--2025년 월평균 24--25\%)이 이후 12개월 동안 새 버전을 내지 않는다. 매달 천 개가 넘는 앱을 모두 살필 수는 없으므로, 어느 앱부터 볼지에 대한 순서가 필요하다.
+\para{문제점}F-Droid의 오픈소스 앱은 개인 사용자만 쓰는 것이 아니다. 구글 서비스 없이 동작하는 안드로이드 배포판인 /e/OS는 내장 앱 스토어의 오픈소스 앱을 F-Droid 카탈로그에서 가져와 제공하며\citep{efoundation2026}, CalyxOS는 F-Droid 클라이언트를 기본 앱 스토어로 두고 첫 설정 단계에서 추천 앱을 기기 안의 F-Droid 저장소로 설치한다\citep{calyx2026}. Orbot, ProofMode 등의 앱을 만드는 Guardian Project는 2012년부터 자체 F-Droid 호환 저장소를 운영해 왔으며, 이 저장소는 2024년까지 F-Droid 공식 클라이언트에 기본으로 포함되어 있었다\citep{guardian2024}. 본 논문에서는 이처럼 남이 만든 F-Droid 앱을 자기 운영체제나 기기에 기본 탑재하거나 추천 목록에 넣어 사용자에게 내보내는 주체를 \textbf{재배포자}라 부른다. 재배포자가 내보낸 앱이 업데이트를 멈추면 보안 패치와 새 기기에 대한 호환이 함께 끊기고, 이들은 Google Play로 대신할 수 없으므로 대체 앱을 직접 찾아 교체해야 한다. 앱 개발자는 자기 앱을 계속 만들지 스스로 알지만, 수십에서 수백 개의 앱을 묶어 내보내는 재배포자는 각 개발자가 언제 손을 뗄지 알 수 없다. 더구나 Figure \ref{fig:intro}(a)와 같이 F-Droid에서 최근 6개월 안에 릴리스한 활동 중인 앱은 꾸준히 늘어 2025년에는 매달 평균 약 1,270개(2025년 12월 1,416개)에 이르며, Figure \ref{fig:intro}(b)와 같이 그중 약 4분의 1(2023--2025년 월평균 24--25\%)이 이후 12개월 동안 새 버전을 내지 않는다. 매달 천 개가 넘는 앱을 모두 살필 수는 없으므로, 재배포자에게는 어느 앱부터 살펴볼지에 대한 순서가 필요하다.
 
 \begin{figure}[t!]
     \centering
@@ -62,11 +62,11 @@
 
 \para{연구 질문}이러한 선행연구는 현재 상태의 분류, 방치 빈도의 기술, 또는 재단 프로젝트의 지속 가능성 예측에 초점을 두었다. 확인한 범위에서는 F-Droid 앱을 대상으로 앞으로 12개월의 릴리스 중단을 시간 분할로 예측하고 단순 규칙과 직접 비교한 연구는 찾지 못하였다. 이에 본 논문에서는 다음 두 질문을 다룬다. 첫째, 최근 6개월 안에 릴리스한 활동 중인 앱이 앞으로 12개월 동안 새 릴리스를 내지 않을지를 예측 시점 이전의 릴리스 이력만으로 예측할 수 있는가. 둘째, 그 예측은 마지막 릴리스 후 경과 기간이나 최근 12개월 릴리스 수와 같은 단순 규칙보다 나은가. 의사결정에 필요한 것은 개별 앱의 위험 여부보다 한정된 시간 안에서의 점검 순서이므로, 같은 달의 활동 앱끼리 순위를 매기는 지표를 주 지표로 삼았다. Figure \ref{fig:design}은 이 연구의 설계를 한눈에 보인 것이다. 매달 1일을 예측 시점 $t$로 두고, 그 이전의 릴리스 기록으로 다음 12개월 동안 새 버전이 나올지를 맞히며, 학습$\cdot$검증$\cdot$테스트는 시간 순서로 나눈다.
 
-\para{활용 대상}이러한 예측은 다음과 같은 주체에게 도움이 될 수 있다. 첫째, 앱을 쓰는 개인 사용자는 쓰고 있는 앱이 업데이트를 멈추기 전에 대체 앱을 미리 찾아 두어, 보안 패치가 끊긴 앱을 계속 쓰는 상황을 줄일 수 있다. 둘째, F-Droid와 같은 앱 저장소의 운영자는 수천 개 앱 가운데 위험 점수가 높은 앱부터 점검하거나, 사용자에게 업데이트 중단 위험을 미리 알리는 데 쓸 수 있다. 셋째, 업무용으로 허용할 앱 목록을 관리하는 기관과 기업의 IT 관리자는 허용 목록에 있는 앱이 멈추기 전에 교체 계획을 세울 수 있다. 넷째, 오픈소스 후원자와 기여자는 사용자가 많지만 멈출 위험이 큰 앱을 미리 찾아 유지보수를 지원할 수 있다. 이들 모두 한정된 시간과 자원으로 어디부터 볼지를 정해야 하므로, 본 논문은 확률 그 자체보다 순위의 정확도를 먼저 평가한다.
+\para{활용 대상}본 연구가 우선 겨냥하는 사용자는 위의 재배포자이다. 재배포자는 매달 자신이 탑재$\cdot$추천한 앱에 위험 점수를 매기고 상위 몇 \%부터 점검하여, 멈출 가능성이 큰 앱의 대체 후보를 미리 확보하거나 추천 목록을 갱신할 수 있다. 필요한 입력은 공개 색인의 릴리스 기록뿐이므로 별도의 자료 수집 없이 같은 절차를 매달 반복할 수 있다. 그 밖에도 F-Droid와 같은 저장소의 운영자는 사용자에게 업데이트 중단 위험을 미리 알리는 데, 업무용 허용 앱 목록을 관리하는 기관의 IT 관리자는 교체 계획을 세우는 데, 오픈소스 후원자는 지원할 앱을 고르는 데 같은 순위를 쓸 수 있다. 이들 모두 한정된 시간으로 어디부터 볼지를 정해야 하므로, 본 논문은 확률 그 자체보다 순위의 정확도를 먼저 평가한다.
 
 \para{기여}본 논문의 기여는 세 가지이다. 첫째, 예측 시점 이전 정보만 사용하는 시간 분할과 분할 사이의 격리 구간으로 정답 정보가 입력에 새는 것을 막았다. 둘째, 설계, 지표, 진행 및 중단 기준을 자료 분석 전에 기록하고 테스트를 한 번만 실행하였다. 셋째, 단순 규칙 대비 학습 모형의 실제 이득(AUROC 약 $+0.05$)을 정량화하고 여러 설정에서 결론이 유지되는지 확인하였다.
 
-\para{논문 구성}본 논문의 구성은 다음과 같다. 제\ref{s:methodology}장은 F-Droid와 자료, 문제 정의, 시간 분할, 입력 변수, 모형과 평가 지표를 설명한다. 제\ref{s:real data}장은 검증과 테스트 구간에서 단순 규칙과 학습 모형의 예측 성능을 비교한다. 마지막으로 제\ref{s:discussion}장에서 결과의 의미와 한계를 논의한다.
+\para{논문 구성}본 논문의 구성은 다음과 같다. 제\ref{s:methodology}장은 F-Droid와 자료, 문제 정의, 시간 분할, 입력 변수, 모형과 평가 지표를 설명한다. 제\ref{s:real data}장은 검증과 테스트 구간에서 단순 규칙과 학습 모형의 예측 성능을 비교하고, 추가 분석으로 시계열 방법(TSB, GRU)과의 비교를 제시한다. 마지막으로 제\ref{s:discussion}장에서 결과의 의미와 한계를 논의한다.
 
 
 \section{자료 및 방법론} \label{s:methodology}
@@ -297,13 +297,46 @@
 \end{figure}
 
 
+\subsection{시계열 방법과의 비교 (추가 분석)} \label{ts}
+
+\para{추가 분석의 목적}본 논문의 22개 변수는 릴리스 기록을 사람이 정한 방식으로 요약한 것이므로, 월별 기록을 그대로 쓰는 시계열 방법이 요약에서 빠진 정보를 찾아낼 수 있는지 확인하였다. 이 분석은 테스트를 마친 뒤에 추가한 것으로, 방법과 판정 기준을 실행 전에 결정 기록에 적었고 주 모형과 테스트 결과는 바꾸지 않았다. 테스트 구간(2025)에는 적용하지 않았다.
+
+\para{비교한 방법}두 가지 방법을 더하였다. 첫째, 간헐 수요 예측법인 TSB(Teunter--Syntetos--Babai) 방식으로 앱별 월 릴리스 확률 $p_m$을
+\begin{align} \label{e:tsb}
+    p_m = p_{m-1} + \beta\{\mathbb{I}(x_m > 0) - p_{m-1}\}, \quad p_{m_0-1} = 0.5
+\end{align}
+로 갱신하였다. 여기서 $x_m$은 앱의 $m$월 버전 수, $m_0$는 앱이 처음 등록된 달이며, TSB의 수요 크기 부분은 쓰지 않고 발생 확률 부분만 사용하였다. 위험 점수는 앞으로 12개월 동안 한 번도 릴리스하지 않을 확률 $(1-p_{t-1})^{12}$이고, 이를 단순 규칙 B3로 두었다. $\beta$는 $\{0.05, 0.1, 0.2, 0.3, 0.5\}$ 가운데 학습 구간 AUROC로 골라 0.2가 되었다. 둘째, 순환 신경망 GRU에 예측 시점 직전 48개월의 월별 기록(버전 수와 릴리스 날짜 수의 $\log(1+x)$, 릴리스 여부, 등록 이후 여부)을 그대로 넣었다(GRU-seq). 또한 GRU의 마지막 은닉 상태에 39열 입력을 이어 붙인 모형(GRU+H)도 만들었다. 은닉 크기는 32, 드롭아웃은 0.2, 학습률은 $10^{-3}$이다. 학습은 최대 30회 반복하고 검증 AUROC가 5회 연속 오르지 않으면 멈추었으며, 시드 3개의 평균 점수를 사용하였다. 학습$\cdot$검증 구간은 본문과 같고, 학습에도 선택에도 쓰지 않은 격리 연도 2024년(앱-월 13,523개, 방치 24.6\%)을 보조 평가 구간으로 더하였다.
+
+\begin{table}[t!]
+    \centering
+    \caption{Comparison with time-series methods (supplementary analysis; mean monthly AUROC and precision@10\%). B3 is the TSB rule ($\beta=0.2$). 2024 is the gap year, used for neither training nor model selection. The test period (2025) was not used.}  \label{tab:ts}
+    \small
+    \begin{tabular}{llcccc} \hline \hline
+                     &                              & \multicolumn{2}{c}{Validation 2023} & \multicolumn{2}{c}{Gap year 2024} \\
+    Method           & Input                        & AUROC          & p@10\%         & AUROC          & p@10\%         \\ \hline
+    B1 (recency)     & months since last release    & 0.694          & 0.454          & 0.680          & 0.438          \\
+    B2 (12m count)   & releases in last 12 months   & 0.738          & 0.505          & 0.723          & 0.506          \\
+    B3 (TSB)         & monthly release sequence     & 0.731          & 0.489          & 0.725          & 0.478          \\
+    Logistic (main)  & 22 features                  & 0.789          & 0.626          & 0.774          & 0.596          \\
+    XGBoost          & 22 features                  & 0.789          & 0.615          & \textbf{0.783} & \textbf{0.619} \\
+    GRU-seq          & 48-month sequence            & 0.793          & 0.611          & 0.777          & 0.616          \\
+    GRU+H            & sequence + 22 features       & \textbf{0.797} & \textbf{0.628} & 0.780          & 0.616          \\ \hline
+    \end{tabular}
+\end{table}
+
+\para{판정}Table \ref{tab:ts}와 앱 단위 부트스트랩 300회의 차이 95\% 구간으로 미리 정한 세 질문을 판정하였다. 첫째, TSB(B3)와 B2의 차이는 2023년 $-0.025$--$+0.012$, 2024년 $-0.014$--$+0.020$으로 0을 포함하여, 최근 달에 가중치를 더 주는 시계열 규칙은 최근 12개월 릴리스 수를 세는 규칙과 구별되지 않았다. 둘째, GRU-seq와 로지스틱 회귀의 차이는 평균 $+0.004$($-0.001$--$+0.011$)와 $+0.003$($-0.002$--$+0.009$)으로 두 구간 모두 0을 포함하고 기준 $+0.005$에 못 미쳤다. 즉 48개월 기록을 직접 읽는 신경망은 22개 요약 변수와 비슷한 수준에 그쳤다. 셋째, GRU+H와 로지스틱 회귀의 차이는 $+0.008$($+0.004$--$+0.013$)과 $+0.006$($+0.003$--$+0.010$)으로 두 구간 모두 0보다 커서 작은 이득이 있었다. 다만 2024년에는 XGBoost가 GRU+H보다도 높았으므로(0.783 대 0.780), 이 이득은 시퀀스 입력 자체보다 로지스틱 회귀보다 유연한 모형에서 오는 것으로 보는 것이 자연스럽다. 또한 GRU의 반복 중단 시점을 검증 AUROC로 골랐으므로 2023년 점수는 다소 낙관적일 수 있으며, 2024년 결과가 더 공정한 비교이다.
+
+\para{주 결론의 재현}격리 연도 2024년에서도 로지스틱 회귀는 B2보다 높았다(0.774 대 0.723, 차이 95\% 구간 $+0.040$--$+0.063$). 학습 모형이 가장 강한 단순 규칙보다 낫다는 주 결론이 검증(2023), 테스트(2025)에 이어 모형 선택에 전혀 쓰지 않은 또 한 해에서 재현되었다.
+
 \section{결론} \label{s:discussion}
 
-\para{결론과 활용}본 논문에서는 활동 중인 F-Droid 앱의 12개월 내 릴리스 중단을 예측 시점 이전의 릴리스 이력만으로 예측하고, 그 성능을 단순 규칙과 비교하였다. 시간 순서 분할과 격리 구간, 사전 등록, 1회 테스트로 평가한 결과 로지스틱 회귀는 테스트에서 AUROC 0.819를 기록하여 최근 12개월 릴리스 수 규칙(0.774)을 12개월 모두 넘었고, 예측 확률도 실제 비율과 잘 맞았다. 더 복잡한 XGBoost와 카테고리$\cdot$라이선스 정보는 추가적인 이득을 주지 못하였으므로, 실무에서는 계수를 설명할 수 있는 로지스틱 회귀로 충분하다. 예를 들어 매달 활동 중인 앱에 위험 점수를 매기고 상위 10\%만 점검하면 점검 대상의 약 3분의 2가 실제로 릴리스를 멈추는 앱이며, 확률이 잘 맞으므로 방치 확률 60\% 이상이면 대체 앱을 조사하는 식의 확률 기준도 그대로 쓸 수 있다. 이러한 점검 목록은 서론에서 언급한 저장소 운영자의 점검 우선순위, 기관$\cdot$기업의 허용 앱 목록 관리, 개인 사용자의 대체 앱 탐색, 오픈소스 후원자의 지원 대상 선정에 같은 방식으로 쓰일 수 있다. 필요한 입력이 공개 색인의 릴리스 기록뿐이므로 별도의 자료 수집 없이 매달 갱신할 수 있다는 점도 실무상의 장점이다.
+\para{결론}본 논문에서는 F-Droid 앱을 기본 탑재하거나 추천하는 재배포자의 관점에서, 활동 중인 F-Droid 앱의 12개월 내 릴리스 중단을 예측 시점 이전의 릴리스 이력만으로 예측하고, 그 성능을 단순 규칙과 비교하였다. 시간 순서 분할과 격리 구간, 사전 등록, 1회 테스트로 평가한 결과 로지스틱 회귀는 테스트에서 AUROC 0.819를 기록하여 최근 12개월 릴리스 수 규칙(0.774)을 12개월 모두 넘었고, 예측 확률도 실제 비율과 잘 맞았다. 더 복잡한 XGBoost와 카테고리$\cdot$라이선스 정보는 추가적인 이득을 주지 못하였고, 월별 릴리스 기록을 그대로 읽는 시계열 방법(TSB, GRU)도 로지스틱 회귀보다 AUROC를 0.01 넘게 올리지 못하였다. 즉 22개 요약 변수가 릴리스 기록의 정보를 대부분 담고 있으므로, 실무에서는 계수를 설명할 수 있는 로지스틱 회귀로 충분하다.
 
-\para{한계}본 연구에는 다음과 같은 한계가 있다. 첫째, F-Droid는 오픈소스 앱만 등록하는 저장소이므로 Google Play와 같은 다른 저장소의 앱에서도 같은 결론이 성립하는지는 확인하지 않았다. 둘째, 릴리스 시각은 F-Droid에 추가된 시각이지 원 저자가 공개한 시각이 아니므로, F-Droid의 빌드 지연이나 실패가 정답에 섞일 수 있다\citep{nanni2026}. 셋째, 본 연구의 방치는 12개월 릴리스 중단이므로 완성되어 더 고칠 것이 없는 안정적인 앱도 방치로 분류되며, 목록에서 사라지는 사건은 예측하지 못하였다. 넷째, 2026년 신규 앱이 예년의 3--5배로 급증하였으며, 테스트 월별 AUROC가 연말로 갈수록 오른 것(로지스틱 회귀 0.771에서 0.859)과 관련이 있을 수 있으나 원인은 확인하지 못하였다. 다섯째, 카테고리와 라이선스는 2026년 12월 시점의 값이라 과거 시점에 쓰기에 부적절할 수 있으나, 최종 모형에서는 사용하지 않았다. 여섯째, 같은 앱이 여러 달에 반복되는 점은 앱 단위 부트스트랩으로 반영하였으나 검증은 2023년 한 해뿐이다. 마지막으로 선행연구는 웹 검색으로 찾은 연구의 초록과 첫 페이지만 확인하였으며 국내 문헌과 전문 데이터베이스는 검색하지 않았다.
+\para{재배포자를 위한 시사점}이 결과를 재배포자의 운영 절차로 옮기면 다음과 같다. 첫째, 매달 공개 색인을 내려받아 탑재$\cdot$추천한 앱마다 위험 점수를 계산한다. 둘째, 점수 상위 10\%의 앱부터 점검한다. 테스트 기준으로 점검 대상의 약 3분의 2가 실제로 1년 안에 릴리스를 멈추는 앱이었으며, 이는 아무 앱이나 고를 때(약 4분의 1)의 약 2.7배, 최근 1년 릴리스 수만 보는 규칙(56.3\%)보다도 높은 적중률이다. 셋째, 예측 확률이 실제 비율과 잘 맞으므로 방치 확률이 일정 수준(예: 60\%)을 넘는 앱은 대체 후보를 미리 조사하는 식의 확률 기준도 그대로 쓸 수 있다. 이 절차는 공개 자료만 쓰고 계산이 가벼워, 인력이 적은 비영리 배포판도 매달 반복할 수 있다.
 
-\para{향후 연구}향후 연구로는 국내 문헌과 전문 데이터베이스까지 넓힌 선행연구 보완, 다른 앱 저장소에서의 재현, 2026년 기록 급증의 원인 확인을 고려할 수 있다. 본 연구의 모든 코드와 결정 기록은 재현할 수 있도록 공개 색인의 SHA-256 값과 함께 보관하였다.
+\para{한계}본 연구에는 다음과 같은 한계가 있다. 첫째, F-Droid는 오픈소스 앱만 등록하는 저장소이므로 Google Play와 같은 다른 저장소의 앱에서도 같은 결론이 성립하는지는 확인하지 않았다. 둘째, 릴리스 시각은 F-Droid에 추가된 시각이지 원 저자가 공개한 시각이 아니므로, F-Droid의 빌드 지연이나 실패가 정답에 섞일 수 있다\citep{nanni2026}. 셋째, 본 연구의 방치는 12개월 릴리스 중단이므로 완성되어 더 고칠 것이 없는 안정적인 앱도 방치로 분류되며, 목록에서 사라지는 사건은 예측하지 못하였다. 넷째, 2026년 신규 앱이 예년의 3--5배로 급증하였으며, 테스트 월별 AUROC가 연말로 갈수록 오른 것(로지스틱 회귀 0.771에서 0.859)과 관련이 있을 수 있으나 원인은 확인하지 못하였다. 다섯째, 카테고리와 라이선스는 2026년 12월 시점의 값이라 과거 시점에 쓰기에 부적절할 수 있으나, 최종 모형에서는 사용하지 않았다. 여섯째, 같은 앱이 여러 달에 반복되는 점은 앱 단위 부트스트랩으로 반영하였으나 모형 선택에 쓴 검증은 2023년 한 해뿐이다. 추가 분석에서 격리 연도인 2024년으로 주 결론을 한 번 더 확인하였으나, XGBoost와 로지스틱 회귀의 AUROC 차이는 2023년 $+0.001$, 2024년 $+0.009$, 2025년 $+0.003$으로 해에 따라 달랐다. 따라서 두 모형의 차이는 \lq 없다\rq 기보다 \lq 해에 따라 0--0.01 수준으로 작다\rq 고 보는 것이 정확하다. 일곱째, 성능은 활동 중인 F-Droid 앱 전체로 평가하였으며, 재배포자가 실제로 탑재$\cdot$추천한 앱만 따로 평가하거나 재배포자가 이 절차를 도입했을 때의 효과를 검증하지는 않았다. 재배포자가 F-Droid 앱에 기대는 사례는 공개 문서로 확인하였으나, 그러한 재배포자의 수와 규모는 확인하지 못하였다. 마지막으로 선행연구는 웹 검색으로 찾은 연구의 초록과 첫 페이지만 확인하였으며 국내 문헌과 전문 데이터베이스는 검색하지 않았다.
+
+\para{향후 연구}향후 연구로는 재배포자가 탑재한 앱 목록을 대상으로 한 평가와 실제 운영 절차에서의 시범 적용, 국내 문헌과 전문 데이터베이스까지 넓힌 선행연구 보완, 다른 앱 저장소에서의 재현, 2026년 기록 급증의 원인 확인을 고려할 수 있다. 본 연구의 모든 코드와 결정 기록은 재현할 수 있도록 공개 색인의 SHA-256 값과 함께 보관하였다.
 
 \setlength\bibhang{17pt}
 \footnotesize
@@ -313,6 +346,10 @@
 Avelino, G., Constantinou, E., Valente, M.~T. \harvardand\ Serebrenik, A.  \harvardyearleft 2019\harvardyearright .
 \newblock On the abandonment and survival of open source projects: An empirical investigation, {\em arXiv:1906.08058}.
 
+\harvarditem{CalyxOS}{2026}{calyx2026}
+CalyxOS  \harvardyearleft 2026\harvardyearright .
+\newblock Apps guide and F-Droid Basic, \url{https://calyxos.org/docs/guide/apps/}, \url{https://calyxos.org/docs/guide/apps/f-droid-basic/}, accessed 2026-12-10.
+
 \harvarditem[Coelho 등]{Coelho, Valente, Silva 와 Shihab}{2018}{coelho2018}
 Coelho, J., Valente, M.~T., Silva, L.~L. \harvardand\ Shihab, E.  \harvardyearleft 2018\harvardyearright .
 \newblock Identifying unmaintained projects in GitHub, {\em Proceedings of the 12th ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM)}, doi:10.1145/3239235.3240501.
@@ -320,6 +357,10 @@ Coelho, J., Valente, M.~T., Silva, L.~L. \harvardand\ Shihab, E.  \harvardyearle
 \harvarditem[Coelho 등]{Coelho, Valente, Milen 과 Silva}{2020}{coelho2020}
 Coelho, J., Valente, M.~T., Milen, L. \harvardand\ Silva, L.~L.  \harvardyearleft 2020\harvardyearright .
 \newblock Is this GitHub project maintained? Measuring the level of maintenance activity of open-source projects, {\em Information and Software Technology}, doi:10.1016/j.infsof.2020.106274.
+
+\harvarditem{e Foundation}{2026}{efoundation2026}
+e Foundation  \harvardyearleft 2026\harvardyearright .
+\newblock Where do the applications in the App Lounge come from?, \url{https://doc.e.foundation/app-lounge}, accessed 2026-12-10.
 
 \harvarditem{F-Droid}{2026a}{fdroidrepo}
 F-Droid  \harvardyearleft 2026a\harvardyearright .
@@ -332,6 +373,10 @@ F-Droid  \harvardyearleft 2026b\harvardyearright .
 \harvarditem{Geiger 와 Malavolta}{2018}{geiger2018}
 Geiger, F.-X. \harvardand\ Malavolta, I.  \harvardyearleft 2018\harvardyearright .
 \newblock Datasets of Android applications: A literature review, {\em arXiv:1809.10069}.
+
+\harvarditem{Guardian Project}{2024}{guardian2024}
+Guardian Project  \harvardyearleft 2024\harvardyearright .
+\newblock The future of our fdroid-compatible app repository, \url{https://guardianproject.info/2024/02/24/the-future-of-our-fdroid-compatible-app-repository/}, accessed 2026-12-10.
 
 \harvarditem[Hasan 등]{Hasan, Yasmin, Hao, Tian, Hassan 과 Ding}{2025}{hasan2025}
 Hasan, K.~A., Yasmin, J., Hao, H., Tian, Y., Hassan, S. \harvardand\ Ding, S.  \harvardyearleft 2025\harvardyearright .
@@ -353,7 +398,7 @@ Yin, L., Chen, Z., Xuan, Q. \harvardand\ Filkov, V.  \harvardyearleft 2021\harva
 % \eaddress{Department of Data Science, Pusan National University, Busan, Korea.}
 % \eaccepted
 % \begin{eabstract}
-% We predict whether an active app in F-Droid, an open-source Android app repository, will publish no new version in the next 12 months, using only its release history before the prediction time. Combining the current and archive indexes of F-Droid, we built an app-month panel from 106,918 versions of 7,403 apps and split it by time into training (2016--2021), validation (2023) and test (2025) periods with gap years between them. The design, metrics and go/no-go criteria were recorded before analysis, and the test set was evaluated only once. An L2-regularized logistic regression achieved a mean monthly test AUROC of 0.819, exceeding the strongest simple rule (number of releases in the last 12 months, 0.774) in all 12 months (difference +0.045, app-level bootstrap 95\% interval +0.036 to +0.054). Of the top 10\% of apps flagged each month, 66.9\% actually stopped releasing (base rate 24.9\%), and predicted probabilities were well calibrated. XGBoost and category/license metadata gave no additional gain.
+% Redistributors that preinstall or recommend F-Droid apps, such as de-Googled Android distributions, must find replacements when a shipped app stops being updated. We predict whether an active app in F-Droid, an open-source Android app repository, will publish no new version in the next 12 months, using only its release history before the prediction time. Combining the current and archive indexes of F-Droid, we built an app-month panel from 106,918 versions of 7,403 apps and split it by time into training (2016--2021), validation (2023) and test (2025) periods with gap years between them. The design, metrics and go/no-go criteria were recorded before analysis, and the test set was evaluated only once. An L2-regularized logistic regression achieved a mean monthly test AUROC of 0.819, exceeding the strongest simple rule (number of releases in the last 12 months, 0.774) in all 12 months (difference +0.045, app-level bootstrap 95\% interval +0.036 to +0.054). Of the top 10\% of apps flagged each month, 66.9\% actually stopped releasing (base rate 24.9\%), and predicted probabilities were well calibrated. XGBoost and category/license metadata gave no additional gain. Using only public release records, a redistributor that reviews the top 10\% riskiest apps each month would find about two thirds of the apps that will stop within a year.
 % \end{eabstract}
 % \ekeywords{AUROC, F-Droid, logistic regression, release discontinuation, temporal validation}
 
