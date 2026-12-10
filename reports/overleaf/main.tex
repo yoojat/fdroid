@@ -98,7 +98,7 @@
     \end{tabular}
 
     \vspace{4pt}
-    \parbox{0.92\linewidth}{\footnotesize Note: F-Droid keeps the latest versions of an app in the current repository and moves older versions to the archive, so 3,210 apps appear in both indexes. Combined counts distinct apps and distinct (app, versionCode) pairs: of the 107,145 version records read, 5 without an added time and 222 duplicate records of the same build were removed.}
+    \parbox{0.92\linewidth}{\footnotesize 주: F-Droid는 한 앱의 최신 버전은 현재 저장소(Current repository)에, 이전 버전은 보관소(Archive)에 두므로 3,210개 앱이 두 색인에 모두 나타난다. Combined는 서로 다른 앱 수와 서로 다른 (앱, versionCode) 수로, 읽은 버전 107,145행 중 추가 시각이 없는 5행과 같은 빌드가 두 번 기록된 222행을 제외한 값이다.}
 \end{table}
 
 \para{정제와 무결성 점검}현재 목록에서 사라져 보관소에만 남은 앱은 2,318개이며, 이 앱들도 분석에 포함하여 생존한 앱만 남는 편향을 피하였다. 읽은 버전 107,145행 중 추가 시각이 비어 있는 5행은 예측 시점 이전 정보인지 판단할 수 없어 제외하였고, 같은 빌드가 두 번 기록된 (앱, versionCode) 중복 222행은 시각 차이가 0일이므로 하나만 남겼다. 색인 생성 시각 이후의 시각은 없었다. 목표 SDK가 비어 있는 776행은 그대로 두고 모형 단계에서 학습 구간 기준으로 대체하였다. 한편 2026년에 처음 등장한 앱은 1,813개로 다른 해(약 300--550개)의 3--5배였으며 그 원인은 확인하지 못하였다. 입력 구간은 2025년 12월까지이므로 입력에는 영향이 없으나 테스트의 정답 기간(2026년)에는 반영된다.

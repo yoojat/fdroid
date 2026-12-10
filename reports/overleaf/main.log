@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.7)  11 DEC 2026 00:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.7)  11 DEC 2026 00:13
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -428,11 +428,11 @@ LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 6242 strings out of 467525
- 98642 string characters out of 5418982
- 516588 words of memory out of 5000000
- 34978 multiletter control sequences out of 15000+600000
- 691171 words of font info for 260 fonts, out of 8000000 for 9000
+ 6243 strings out of 467525
+ 98662 string characters out of 5418982
+ 515588 words of memory out of 5000000
+ 34979 multiletter control sequences out of 15000+600000
+ 691463 words of font info for 261 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  70i,17n,79p,2489b,430s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
@@ -538,7 +538,7 @@ e1/public/nanumtype1/nanummjmd4.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
 ype1/public/nanumtype1/nanummjmd5.pfb></usr/local/texlive/2026/texmf-dist/fonts
 /type1/public/nanumtype1/nanummjmd6.pfb></usr/local/texlive/2026/texmf-dist/fon
 ts/type1/public/nanumtype1/nanummjmd7.pfb>
-Output written on main.pdf (13 pages, 3872297 bytes).
+Output written on main.pdf (13 pages, 3872457 bytes).
 PDF statistics:
  604 PDF objects out of 1000 (max. 8388607)
  357 compressed objects within 4 object streams
