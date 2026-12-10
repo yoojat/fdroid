@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.7)  11 DEC 2026 01:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.7)  11 DEC 2026 01:59
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -380,14 +380,14 @@ Overfull \hbox (8.85625pt too wide) has occurred while \output is active
 
 
 ]
-<figures/intro_trend.pdf, id=70, 534.79799pt x 317.98799pt>
+<figures/intro_trend.pdf, id=72, 534.79799pt x 317.98799pt>
 File: figures/intro_trend.pdf Graphic file (type pdf)
 <use figures/intro_trend.pdf>
 Package pdftex.def Info: figures/intro_trend.pdf  used on input line 57.
 (pdftex.def)             Requested size: 398.33858pt x 236.85524pt.
 
 [2 <./figures/intro_trend.pdf>] [3]
-<figures/study_design.pdf, id=107, 549.25201pt x 404.712pt>
+<figures/study_design.pdf, id=108, 549.25201pt x 404.712pt>
 File: figures/study_design.pdf Graphic file (type pdf)
 <use figures/study_design.pdf>
 Package pdftex.def Info: figures/study_design.pdf  used on input line 116.
@@ -403,7 +403,7 @@ LaTeX Font Info:    Font shape `OMS/cmr/m/n' in size <8> not available
 (Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 162.
  [6] [7] [8]
 [9]
-<figures/monthly_auc.pdf, id=166, 542.025pt x 274.626pt>
+<figures/monthly_auc.pdf, id=167, 542.025pt x 274.626pt>
 File: figures/monthly_auc.pdf Graphic file (type pdf)
 <use figures/monthly_auc.pdf>
 Package pdftex.def Info: figures/monthly_auc.pdf  used on input line 298.
@@ -428,11 +428,11 @@ LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 6240 strings out of 467525
- 98643 string characters out of 5418982
- 516500 words of memory out of 5000000
- 34976 multiletter control sequences out of 15000+600000
- 691463 words of font info for 261 fonts, out of 8000000 for 9000
+ 6243 strings out of 467525
+ 98701 string characters out of 5418982
+ 516491 words of memory out of 5000000
+ 34978 multiletter control sequences out of 15000+600000
+ 692058 words of font info for 263 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  70i,17n,79p,2489b,430s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
@@ -486,61 +486,62 @@ e1/nanummjbc9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumt
 ype1/nanummjbcc.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanu
 mtype1/nanummjbcd.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/na
 numtype1/nanummjbce.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/
-nanumtype1/nanummjbd0.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
-c/nanumtype1/nanummjbd1.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pub
-lic/nanumtype1/nanummjbd2.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
-ublic/nanumtype1/nanummjbd3.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1
-/public/nanumtype1/nanummjbd4.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
-e1/public/nanumtype1/nanummjbd5.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
-ype1/public/nanumtype1/nanummjbd6.pfb></usr/local/texlive/2026/texmf-dist/fonts
-/type1/public/nanumtype1/nanummjmac.pfb></usr/local/texlive/2026/texmf-dist/fon
-ts/type1/public/nanumtype1/nanummjmad.pfb></usr/local/texlive/2026/texmf-dist/f
-onts/type1/public/nanumtype1/nanummjmae.pfb></usr/local/texlive/2026/texmf-dist
-/fonts/type1/public/nanumtype1/nanummjmaf.pfb></usr/local/texlive/2026/texmf-di
-st/fonts/type1/public/nanumtype1/nanummjmb0.pfb></usr/local/texlive/2026/texmf-
-dist/fonts/type1/public/nanumtype1/nanummjmb1.pfb></usr/local/texlive/2026/texm
-f-dist/fonts/type1/public/nanumtype1/nanummjmb2.pfb></usr/local/texlive/2026/te
-xmf-dist/fonts/type1/public/nanumtype1/nanummjmb3.pfb></usr/local/texlive/2026/
-texmf-dist/fonts/type1/public/nanumtype1/nanummjmb4.pfb></usr/local/texlive/202
-6/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb5.pfb></usr/local/texlive/2
-026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb6.pfb></usr/local/texlive
-/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb7.pfb></usr/local/texli
-ve/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb8.pfb></usr/local/tex
-live/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb9.pfb></usr/local/t
-exlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmba.pfb></usr/local
-/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbb.pfb></usr/loc
-al/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbc.pfb></usr/l
-ocal/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbd.pfb></usr
-/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbe.pfb></u
-sr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbf.pfb><
-/usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc0.pfb
-></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc1.p
-fb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc2
+nanumtype1/nanummjbcf.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
+c/nanumtype1/nanummjbd0.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pub
+lic/nanumtype1/nanummjbd1.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
+ublic/nanumtype1/nanummjbd2.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1
+/public/nanumtype1/nanummjbd3.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
+e1/public/nanumtype1/nanummjbd4.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
+ype1/public/nanumtype1/nanummjbd5.pfb></usr/local/texlive/2026/texmf-dist/fonts
+/type1/public/nanumtype1/nanummjbd6.pfb></usr/local/texlive/2026/texmf-dist/fon
+ts/type1/public/nanumtype1/nanummjmac.pfb></usr/local/texlive/2026/texmf-dist/f
+onts/type1/public/nanumtype1/nanummjmad.pfb></usr/local/texlive/2026/texmf-dist
+/fonts/type1/public/nanumtype1/nanummjmae.pfb></usr/local/texlive/2026/texmf-di
+st/fonts/type1/public/nanumtype1/nanummjmaf.pfb></usr/local/texlive/2026/texmf-
+dist/fonts/type1/public/nanumtype1/nanummjmb0.pfb></usr/local/texlive/2026/texm
+f-dist/fonts/type1/public/nanumtype1/nanummjmb1.pfb></usr/local/texlive/2026/te
+xmf-dist/fonts/type1/public/nanumtype1/nanummjmb2.pfb></usr/local/texlive/2026/
+texmf-dist/fonts/type1/public/nanumtype1/nanummjmb3.pfb></usr/local/texlive/202
+6/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb4.pfb></usr/local/texlive/2
+026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb5.pfb></usr/local/texlive
+/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb6.pfb></usr/local/texli
+ve/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb7.pfb></usr/local/tex
+live/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb8.pfb></usr/local/t
+exlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb9.pfb></usr/local
+/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmba.pfb></usr/loc
+al/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbb.pfb></usr/l
+ocal/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbc.pfb></usr
+/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbd.pfb></u
+sr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbe.pfb><
+/usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbf.pfb
+></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc0.p
+fb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc1
 .pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjm
-c3.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanumm
-jmc4.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanu
-mmjmc5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/na
-nummjmc6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/
-nanummjmc7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype
-1/nanummjmc8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumty
-pe1/nanummjmc9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanum
-type1/nanummjmca.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nan
-umtype1/nanummjmcc.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/n
-anumtype1/nanummjmcd.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public
-/nanumtype1/nanummjmce.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publ
-ic/nanumtype1/nanummjmcf.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pu
-blic/nanumtype1/nanummjmd0.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/
-public/nanumtype1/nanummjmd1.pfb></usr/local/texlive/2026/texmf-dist/fonts/type
-1/public/nanumtype1/nanummjmd2.pfb></usr/local/texlive/2026/texmf-dist/fonts/ty
-pe1/public/nanumtype1/nanummjmd3.pfb></usr/local/texlive/2026/texmf-dist/fonts/
-type1/public/nanumtype1/nanummjmd4.pfb></usr/local/texlive/2026/texmf-dist/font
-s/type1/public/nanumtype1/nanummjmd5.pfb></usr/local/texlive/2026/texmf-dist/fo
-nts/type1/public/nanumtype1/nanummjmd6.pfb></usr/local/texlive/2026/texmf-dist/
-fonts/type1/public/nanumtype1/nanummjmd7.pfb>
-Output written on main.pdf (12 pages, 3834072 bytes).
+c2.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanumm
+jmc3.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanu
+mmjmc4.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/na
+nummjmc5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/
+nanummjmc6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumtype
+1/nanummjmc7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanumty
+pe1/nanummjmc8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nanum
+type1/nanummjmc9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/nan
+umtype1/nanummjmca.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/n
+anumtype1/nanummjmcc.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public
+/nanumtype1/nanummjmcd.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publ
+ic/nanumtype1/nanummjmce.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pu
+blic/nanumtype1/nanummjmcf.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/
+public/nanumtype1/nanummjmd0.pfb></usr/local/texlive/2026/texmf-dist/fonts/type
+1/public/nanumtype1/nanummjmd1.pfb></usr/local/texlive/2026/texmf-dist/fonts/ty
+pe1/public/nanumtype1/nanummjmd2.pfb></usr/local/texlive/2026/texmf-dist/fonts/
+type1/public/nanumtype1/nanummjmd3.pfb></usr/local/texlive/2026/texmf-dist/font
+s/type1/public/nanumtype1/nanummjmd4.pfb></usr/local/texlive/2026/texmf-dist/fo
+nts/type1/public/nanumtype1/nanummjmd5.pfb></usr/local/texlive/2026/texmf-dist/
+fonts/type1/public/nanumtype1/nanummjmd6.pfb></usr/local/texlive/2026/texmf-dis
+t/fonts/type1/public/nanumtype1/nanummjmd7.pfb>
+Output written on main.pdf (12 pages, 3843827 bytes).
 PDF statistics:
- 595 PDF objects out of 1000 (max. 8388607)
- 351 compressed objects within 4 object streams
+ 600 PDF objects out of 1000 (max. 8388607)
+ 354 compressed objects within 4 object streams
  0 named destinations out of 1000 (max. 500000)
  16 words of extra memory for PDF output out of 10000 (max. 10000000)
 
