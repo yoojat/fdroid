@@ -1,7 +1,7 @@
 \relax 
 \citation{efoundation2026}
 \citation{calyx2026}
-\citation{guardian2026}
+\citation{guardian2024}
 \@writefile{toc}{\contentsline {section}{\numberline {1}서론}{1}{}\protected@file@percent }
 \newlabel{s:intro}{{1}{1}{}{section.1}{}}
 \citation{coelho2018}
@@ -14,11 +14,11 @@
 \@writefile{lof}{\contentsline {figure}{\numberline {1.1{}}{\ignorespaces Scale of the problem in F-Droid (2012--2025). (a) Number of active apps, i.e.\ apps that added a version in the previous six months, at each prediction month. (b) Share of those apps that added no version in the following 12 months.}}{2}{}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
 \newlabel{fig:intro}{{1.1{}}{2}{}{figure.1.1}{}}
-\citation{fdroidrepo,fdroidarchive}
 \@writefile{toc}{\contentsline {section}{\numberline {2}자료 및 방법론}{3}{}\protected@file@percent }
 \newlabel{s:methodology}{{2}{3}{}{section.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1}F-Droid}{3}{}\protected@file@percent }
 \newlabel{fdroid}{{2.1}{3}{}{subsection.2.1}{}}
+\citation{fdroidrepo,fdroidarchive}
 \@writefile{lot}{\contentsline {table}{\numberline {2.1{}}{\ignorespaces Summary of the two F-Droid indexes}}{4}{}\protected@file@percent }
 \newlabel{tab:data}{{2.1{}}{4}{}{table.2.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}자료}{4}{}\protected@file@percent }
@@ -26,50 +26,55 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3}문제 정의}{4}{}\protected@file@percent }
 \newlabel{problem}{{2.3}{4}{}{subsection.2.3}{}}
 \newlabel{e:label}{{2.1}{4}{}{equation.2.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}시간 분할}{4}{}\protected@file@percent }
-\newlabel{split}{{2.4}{4}{}{subsection.2.4}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2.1{}}{\ignorespaces Overview of the study design. (a) For each app and prediction month $t$, features use only releases before $t$; an app is included if it released in $[t-6\text  {m}, t)$, and the label is 1 if no version is added in $[t, t+12\text  {m})$. (b) Solid bars are the ranges of prediction months $t$ (one observation per active app per month, each with its own input and label); hatched boxes show how far the labels of the last $t$ reach. No prediction month is placed in the gap years, so label windows never overlap the next split.}}{5}{}\protected@file@percent }
 \newlabel{fig:design}{{2.1{}}{5}{}{figure.2.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}입력 변수와 단순 규칙}{5}{}\protected@file@percent }
-\newlabel{features}{{2.5}{5}{}{subsection.2.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}시간 분할}{5}{}\protected@file@percent }
+\newlabel{split}{{2.4}{5}{}{subsection.2.4}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {2.2{}}{\ignorespaces Temporal split. Each row of the panel is one active app at one prediction month $t$; inputs use only versions added before $t$ and the label uses only versions added in $[t, t+12\text  {m})$. The first and last prediction months of each split are shown.}}{6}{}\protected@file@percent }
 \newlabel{tab:split}{{2.2{}}{6}{}{table.2.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2.3{}}{\ignorespaces The 22 input features (H set), all computed from versions added before the prediction month $t$}}{6}{}\protected@file@percent }
-\newlabel{tab:features}{{2.3{}}{6}{}{table.2.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}입력 변수와 단순 규칙}{6}{}\protected@file@percent }
+\newlabel{features}{{2.5}{6}{}{subsection.2.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2.3{}}{\ignorespaces The 22 input features (H set), all computed from versions added before the prediction month $t$}}{7}{}\protected@file@percent }
+\newlabel{tab:features}{{2.3{}}{7}{}{table.2.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.6}모형}{7}{}\protected@file@percent }
 \newlabel{models}{{2.6}{7}{}{subsection.2.6}{}}
 \newlabel{e:logit}{{2.2}{7}{}{equation.2.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.7}평가 지표}{7}{}\protected@file@percent }
 \newlabel{metrics}{{2.7}{7}{}{subsection.2.7}{}}
 \newlabel{e:auroc}{{2.3}{7}{}{equation.2.3}{}}
-\newlabel{e:pk}{{2.4}{7}{}{equation.2.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.8}사전 등록과 진행 기준}{7}{}\protected@file@percent }
-\newlabel{prereg}{{2.8}{7}{}{subsection.2.8}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {2.4{}}{\ignorespaces Pre-registered go/no-go criteria}}{8}{}\protected@file@percent }
 \newlabel{tab:gates}{{2.4{}}{8}{}{table.2.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3.1{}}{\ignorespaces Validation results (2023, averaged over 12 prediction months). B1 and B2 are rankings, not probabilities, so no Brier score is reported.}}{8}{}\protected@file@percent }
-\newlabel{tab:valid}{{3.1{}}{8}{}{table.3.1}{}}
+\newlabel{e:pk}{{2.4}{8}{}{equation.2.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.8}사전 등록과 진행 기준}{8}{}\protected@file@percent }
+\newlabel{prereg}{{2.8}{8}{}{subsection.2.8}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {3}실증 분석}{8}{}\protected@file@percent }
 \newlabel{s:real data}{{3}{8}{}{section.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}진행 기준 점검}{8}{}\protected@file@percent }
 \newlabel{gates}{{3.1}{8}{}{subsection.3.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}검증 결과}{8}{}\protected@file@percent }
 \newlabel{valid}{{3.2}{8}{}{subsection.3.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.1{}}{\ignorespaces Validation results (2023, averaged over 12 prediction months). B1 and B2 are rankings, not probabilities, so no Brier score is reported.}}{9}{}\protected@file@percent }
+\newlabel{tab:valid}{{3.1{}}{9}{}{table.3.1}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {3.2{}}{\ignorespaces Feature addition and sensitivity analyses (validation 2023, mean monthly AUROC)}}{9}{}\protected@file@percent }
 \newlabel{tab:sens}{{3.2{}}{9}{}{table.3.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3.3{}}{\ignorespaces Test results (2025, averaged over 12 prediction months; min--max of monthly AUROC in parentheses)}}{9}{}\protected@file@percent }
-\newlabel{tab:test}{{3.3{}}{9}{}{table.3.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.3}변수 추가와 민감도 분석}{9}{}\protected@file@percent }
 \newlabel{sens}{{3.3}{9}{}{subsection.3.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.4}확률 보정}{9}{}\protected@file@percent }
 \newlabel{calib}{{3.4}{9}{}{subsection.3.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.5}테스트 결과}{9}{}\protected@file@percent }
 \newlabel{test}{{3.5}{9}{}{subsection.3.5}{}}
-\citation{nanni2026}
+\@writefile{lot}{\contentsline {table}{\numberline {3.3{}}{\ignorespaces Test results (2025, averaged over 12 prediction months; min--max of monthly AUROC in parentheses)}}{10}{}\protected@file@percent }
+\newlabel{tab:test}{{3.3{}}{10}{}{table.3.3}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {3.1{}}{\ignorespaces Monthly AUROC on the test period (2025)}}{10}{}\protected@file@percent }
 \newlabel{fig:monthly}{{3.1{}}{10}{}{figure.3.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4}결론}{10}{}\protected@file@percent }
-\newlabel{s:discussion}{{4}{10}{}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}시계열 방법과의 비교 (추가 분석)}{10}{}\protected@file@percent }
+\newlabel{ts}{{3.6}{10}{}{subsection.3.6}{}}
+\newlabel{e:tsb}{{3.1}{10}{}{equation.3.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.4{}}{\ignorespaces Comparison with time-series methods (supplementary analysis; mean monthly AUROC and precision@10\%). B3 is the TSB rule ($\beta =0.2$). 2024 is the gap year, used for neither training nor model selection. The test period (2025) was not used.}}{11}{}\protected@file@percent }
+\newlabel{tab:ts}{{3.4{}}{11}{}{table.3.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}결론}{11}{}\protected@file@percent }
+\newlabel{s:discussion}{{4}{11}{}{section.4}{}}
+\citation{nanni2026}
 \bibcite{avelino2019}{{1}{2019}{{Avelino 등}}{{Avelino, Constantinou, Valente 와 Serebrenik}}}
 \bibcite{calyx2026}{{2}{2026}{{CalyxOS}}{{}}}
 \bibcite{coelho2018}{{3}{2018}{{Coelho 등}}{{Coelho, Valente, Silva 와 Shihab}}}
@@ -78,8 +83,8 @@
 \bibcite{fdroidrepo}{{6}{2026a}{{F-Droid}}{{}}}
 \bibcite{fdroidarchive}{{7}{2026b}{{F-Droid}}{{}}}
 \bibcite{geiger2018}{{8}{2018}{{Geiger 와 Malavolta}}{{}}}
-\bibcite{guardian2026}{{9}{2026}{{Guardian Project}}{{}}}
+\bibcite{guardian2024}{{9}{2024}{{Guardian Project}}{{}}}
 \bibcite{hasan2025}{{10}{2025}{{Hasan 등}}{{Hasan, Yasmin, Hao, Tian, Hassan 과 Ding}}}
 \bibcite{nanni2026}{{11}{2026}{{Nanni 등}}{{Nanni, Malka, Zacchiroli, Zimmermann 과 d'Angelo}}}
 \bibcite{yin2021}{{12}{2021}{{Yin 등}}{{Yin, Chen, Xuan 과 Filkov}}}
-\gdef \@abspage@last{11}
+\gdef \@abspage@last{13}
