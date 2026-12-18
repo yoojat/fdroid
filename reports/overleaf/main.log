@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.7)  11 DEC 2026 01:59
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.7)  18 DEC 2026 11:59
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -386,13 +386,13 @@ File: figures/intro_trend.pdf Graphic file (type pdf)
 Package pdftex.def Info: figures/intro_trend.pdf  used on input line 57.
 (pdftex.def)             Requested size: 398.33858pt x 236.85524pt.
 
-[2 <./figures/intro_trend.pdf>] [3]
-<figures/study_design.pdf, id=108, 549.25201pt x 404.712pt>
+[2 <./figures/intro_trend.pdf>] [3] [4]
+<figures/study_design.pdf, id=113, 549.25201pt x 404.712pt>
 File: figures/study_design.pdf Graphic file (type pdf)
 <use figures/study_design.pdf>
 Package pdftex.def Info: figures/study_design.pdf  used on input line 116.
 (pdftex.def)             Requested size: 398.33858pt x 293.51057pt.
- [4] [5 <./figures/study_design.pdf>]
+ [5 <./figures/study_design.pdf>]
 LaTeX Font Info:    Trying to load font information for OMS+cmr on input line 1
 62.
 
@@ -403,7 +403,7 @@ LaTeX Font Info:    Font shape `OMS/cmr/m/n' in size <8> not available
 (Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 162.
  [6] [7] [8]
 [9]
-<figures/monthly_auc.pdf, id=167, 542.025pt x 274.626pt>
+<figures/monthly_auc.pdf, id=165, 542.025pt x 274.626pt>
 File: figures/monthly_auc.pdf Graphic file (type pdf)
 <use figures/monthly_auc.pdf>
 Package pdftex.def Info: figures/monthly_auc.pdf  used on input line 298.
@@ -430,7 +430,7 @@ LaTeX Warning: There were undefined references.
 Here is how much of TeX's memory you used:
  6243 strings out of 467525
  98701 string characters out of 5418982
- 516491 words of memory out of 5000000
+ 516492 words of memory out of 5000000
  34978 multiletter control sequences out of 15000+600000
  692058 words of font info for 263 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -538,7 +538,7 @@ s/type1/public/nanumtype1/nanummjmd4.pfb></usr/local/texlive/2026/texmf-dist/fo
 nts/type1/public/nanumtype1/nanummjmd5.pfb></usr/local/texlive/2026/texmf-dist/
 fonts/type1/public/nanumtype1/nanummjmd6.pfb></usr/local/texlive/2026/texmf-dis
 t/fonts/type1/public/nanumtype1/nanummjmd7.pfb>
-Output written on main.pdf (12 pages, 3843827 bytes).
+Output written on main.pdf (12 pages, 3851620 bytes).
 PDF statistics:
  600 PDF objects out of 1000 (max. 8388607)
  354 compressed objects within 4 object streams
